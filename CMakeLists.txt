@@ -15,12 +15,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(SEAL REQUIRED) 
 # SEAL 라이브러리 찾기, SEALConfig.cmake 파일을 통해 SEAL 라이브러리 경로를 찾음, REQUIRED 옵션은 SEAL 라이브러리를 찾지 못하면 에러 발생
 
-add_executable(hello hello.cpp) 
-# hello.cpp 파일을 컴파일하여 hello 실행 파일 생성
-
-target_link_libraries(hello PRIVATE SEAL::seal_shared) 
-# hello 실행 파일에 SEAL 라이브러리 링크, PRIVATE 옵션은 hello 실행 파일만 SEAL 라이브러리를 사용하도록 설정, 다른 대상이 hello를 링크해도 SEAL 라이브러리를 링크하지 않음  
-
 
 add_executable(region_statistics region_statistics.cpp) 
 target_link_libraries(region_statistics PRIVATE SEAL::seal_shared) 
@@ -39,3 +33,6 @@ target_link_libraries(extended_stats PRIVATE SEAL::seal_shared)
 
 add_executable(benchmark_large benchmark_large.cpp)
 target_link_libraries(benchmark_large PRIVATE SEAL::seal_shared)
+
+add_executable(benchmark_analysis benchmark_analysis.cpp)
+target_link_libraries(benchmark_analysis PRIVATE SEAL::seal_shared)

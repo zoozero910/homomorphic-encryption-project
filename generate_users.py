@@ -4,7 +4,7 @@ import random
 random.seed(42)
 
 # 실험할 사용자 수
-user_count = 4000
+user_count = 8000
 
 # 지역 10종
 regions = list(range(10))
